@@ -3,9 +3,7 @@ from abc import ABC, abstractmethod
 from datetime import date, datetime
 from typing import Any, Optional
 
-# ==============================================================================
-# VALIDADORES REUTILIZABLES (los usan los setters del dominio y la interfaz)
-# ==============================================================================
+# VALIDADORES REUTILIZABLES
 
 _RE_DNI = re.compile(r"^[XYZ]?\d{7,8}[A-Z]$")
 _RE_EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -24,9 +22,7 @@ def es_telefono_valido(valor: Optional[str]) -> bool:
     return bool(valor) and bool(_RE_TELEFONO.match(valor.replace(" ", "")))
 
 
-# ==============================================================================
 # JERARQUÍA DE EXCEPCIONES PERSONALIZADAS
-# ==============================================================================
 
 class GimnasioException(Exception):
     """Excepción base para todos los errores de negocio del gimnasio."""
@@ -68,9 +64,7 @@ class LimiteClasesError(GimnasioException):
     pass
 
 
-# ==============================================================================
-# CLASE CUOTA (Encapsulamiento)
-# ==============================================================================
+# CLASE CUOTA
 
 class Cuota:
     def __init__(
@@ -127,9 +121,7 @@ class Cuota:
         return round(self._precio_mensual * (1 - porcentaje / 100), 2)
 
 
-# ==============================================================================
-# JERARQUÍA PERSONA (Abstracción, Herencia, Polimorfismo, Encapsulamiento)
-# ==============================================================================
+# JERARQUÍA PERSONA
 
 class Persona(ABC):
     def __init__(
@@ -294,11 +286,7 @@ class Entrenador(Persona):
         return f"{self.nombre} - Esp: {self.especialidad} (Base: {self.salario_base:.2f} €)"
 
 
-# ==============================================================================
 # JERARQUÍA SERVICIO DE ENTRENAMIENTO
-# Template Method: la base fija el algoritmo de evaluación y las subclases solo
-# aportan lo que cambia (textos, mejora concreta, columnas propias).
-# ==============================================================================
 
 class ServicioEntrenamiento(ABC):
     UMBRAL_BAJA_OCUPACION = 35.0
@@ -364,7 +352,7 @@ class ServicioEntrenamiento(ABC):
     def fecha_mejora(self) -> Optional[str]:
         return self._fecha_mejora
 
-    # ---- algoritmo común (no se redefine en las subclases) ----
+
 
     def ocupacion_pct(self, asistencia_media: float) -> float:
         return round(asistencia_media / self._aforo_maximo * 100, 1)
@@ -402,7 +390,6 @@ class ServicioEntrenamiento(ABC):
             **self._campos_especificos(),
         }
 
-    # ---- lo que cada subclase debe aportar (polimorfismo) ----
 
     @abstractmethod
     def tipo_servicio(self) -> str: ...
@@ -583,9 +570,7 @@ class ClaseGrupal(ServicioEntrenamiento):
         )
 
 
-# ==============================================================================
 # REGISTROS Y ALERTAS
-# ==============================================================================
 
 class RegistroAsistencia:
     def __init__(
