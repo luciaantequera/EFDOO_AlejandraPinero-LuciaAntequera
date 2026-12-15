@@ -7,11 +7,11 @@
 
 ##  Características Principales
 
-- ** Dashboard Analítico en Tiempo Real:**
+-  Dashboard Analítico en Tiempo Real:
   - Indicadores clave de rendimiento (KPIs): socios activos, ingresos mensuales estimados, plantilla, asistencias y alertas activas.
   - Gráfica comparativa interactiva (**Apache ECharts**) de *Ocupación (%)* vs. *Satisfacción (%)* por actividad.
   - Historial de auditoría con las mejoras aplicadas basadas en datos.
-- ** Motor Inteligente de Alertas y Mejora Continua:**
+-**Motor Inteligente de Alertas y Mejora Continua:**
   - **Hilo Auditor en Segundo Plano (`MonitorRendimientoThread`):** Analiza periódicamente (cada 15 segundos) el vencimiento de cuotas y el rendimiento de las actividades.
   - **Detección de Bajo y Alto Éxito:** Identifica actividades con baja asistencia/valoración (`< 35%` ocupación o nota `< 3.0`) o alta demanda (`≥ 80%` ocupación y nota `≥ 4.0`).
   - **Aplicación Polimórfica de Mejoras:** Permite aplicar recomendaciones automáticas con un clic (ampliación de aforo, cambio a horario *prime*, adaptación a nivel iniciación) abriendo un periodo de observación de 5 nuevas asistencias.
