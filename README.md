@@ -1,33 +1,38 @@
 # GIMNASIO
-#  GymManager UAX — Sistema Integral de Gestión de Gimnasios
+# GymManager UAX — Sistema Integral de Gestión de Gimnasios
 
 **GymManager UAX** es una aplicación web modular desarrollada en **Python** para la gestión integral de un centro deportivo. Persistencia relacional en **SQLite**, ejecución concurrente mediante **hilos en segundo plano** y una interfaz web moderna e interactiva construida con **NiceGUI**.
 
 ---
 
-##  Características Principales
+## Características Principales
 
--  Dashboard Analítico en Tiempo Real:
-  - Indicadores clave de rendimiento (KPIs): socios activos, ingresos mensuales estimados, plantilla, asistencias y alertas activas.
-  - Gráfica comparativa interactiva (**Apache ECharts**) de *Ocupación (%)* vs. *Satisfacción (%)* por actividad.
-  - Historial de auditoría con las mejoras aplicadas basadas en datos.
--**Motor Inteligente de Alertas y Mejora Continua:**
-  - **Hilo Auditor en Segundo Plano (`MonitorRendimientoThread`):** Analiza periódicamente (cada 15 segundos) el vencimiento de cuotas y el rendimiento de las actividades.
-  - **Detección de Bajo y Alto Éxito:** Identifica actividades con baja asistencia/valoración (`< 35%` ocupación o nota `< 3.0`) o alta demanda (`≥ 80%` ocupación y nota `≥ 4.0`).
-  - **Aplicación Polimórfica de Mejoras:** Permite aplicar recomendaciones automáticas con un clic (ampliación de aforo, cambio a horario *prime*, adaptación a nivel iniciación) abriendo un periodo de observación de 5 nuevas asistencias.
-- ** Gestión de Socios y Tarifas:**
-  - Formulario de alta guiada en dos pasos (`ui.stepper`) con validación en tiempo real de DNI/NIE, correo electrónico y teléfono.
-  - Control de estado de suscripción (*Al corriente*, *Cuota vencida*, *Baja temporal*), renovaciones y creación de planes de cuota personalizados.
-- ** Gestión de Entrenadores y Retribuciones:**
-  - Registro de plantilla por especialidad y cálculo dinámico del salario total incluyendo incentivos (`+45,00 €` por cada rutina o clase asignada).
-- ** Catálogo de Rutinas y Clases Grupales:**
-  - Gestión unificada de **Clases Grupales** (horario y sala) y **Rutinas de Entrenamiento** (nivel de dificultad y grupo muscular).
-- ** Control de Asistencias (*Check-in*):**
-  - Verificación automática antes de permitir el acceso: vigencia de cuota, aforo máximo diario, prevención de fichajes duplicados en el mismo día y control del límite mensual de clases de la tarifa contratada.
+### Dashboard Analítico en Tiempo Real
+- Indicadores clave de rendimiento (KPIs): socios activos, ingresos mensuales estimados, plantilla, asistencias y alertas activas.
+- Gráfica comparativa interactiva (**Apache ECharts**) de *Ocupación (%)* vs. *Satisfacción (%)* por actividad.
+- Historial de auditoría con las mejoras aplicadas basadas en datos.
+
+### Motor Inteligente de Alertas y Mejora Continua
+- **Hilo Auditor en Segundo Plano (`MonitorRendimientoThread`):** Analiza periódicamente (cada 15 segundos) el vencimiento de cuotas y el rendimiento de las actividades.
+- **Detección de Bajo y Alto Éxito:** Identifica actividades con baja asistencia/valoración (`< 35%` ocupación o nota `< 3.0`) o alta demanda (`≥ 80%` ocupación y nota `≥ 4.0`).
+- **Aplicación Polimórfica de Mejoras:** Permite aplicar recomendaciones automáticas con un clic (ampliación de aforo, cambio a horario *prime*, adaptación a nivel iniciación) abriendo un periodo de observación de 5 nuevas asistencias.
+
+### Gestión de Socios y Tarifas
+- Formulario de alta guiada en dos pasos (`ui.stepper`) con validación en tiempo real de DNI/NIE, correo electrónico y teléfono.
+- Control de estado de suscripción (*Al corriente*, *Cuota vencida*, *Baja temporal*), renovaciones y creación de planes de cuota personalizados.
+
+### Gestión de Entrenadores y Retribuciones
+- Registro de plantilla por especialidad y cálculo dinámico del salario total incluyendo incentivos (`+45,00 €` por cada rutina o clase asignada).
+
+### Catálogo de Rutinas y Clases Grupales
+- Gestión unificada de **Clases Grupales** (horario y sala) y **Rutinas de Entrenamiento** (nivel de dificultad y grupo muscular).
+
+### Control de Asistencias (*Check-in*)
+- Verificación automática antes de permitir el acceso: vigencia de cuota, aforo máximo diario, prevención de fichajes duplicados en el mismo día y control del límite mensual de clases de la tarifa contratada.
 
 ---
 
-##  Estructura del Proyecto
+## Estructura del Proyecto
 
 ```text
 EFDOO_AlejandraPinero-LuciaAntequera-main/
