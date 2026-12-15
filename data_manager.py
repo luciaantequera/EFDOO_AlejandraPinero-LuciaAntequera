@@ -66,7 +66,7 @@ class MonitorRendimientoThread(threading.Thread):
 class DataManager:
     """Intermediario de lógica de negocio y acceso a datos (data_manager.py)."""
 
-    # Cada tipo de servicio sabe construirse desde una fila (sin if/else por tipo).
+    # Cada tipo de servicio sabe construirse desde una fila.
     TIPOS_SERVICIO = {"Rutina": RutinaEntrenamiento, "Clase Grupal": ClaseGrupal}
 
     def __init__(self, db: DatabaseManager):
@@ -75,7 +75,7 @@ class DataManager:
         self.ejecutar_auditoria()
 
     # --------------------------------------------------------------------------
-    # CICLO DE VIDA DEL HILO (lo arranca/para app.py, no el constructor)
+    # CICLO DE VIDA DEL HILO
     # --------------------------------------------------------------------------
 
     def iniciar_monitor(self) -> None:
@@ -216,7 +216,7 @@ class DataManager:
             raise EntidadDuplicadaError(f"Ya existe un entrenador con DNI {entrenador.dni}.")
 
     # --------------------------------------------------------------------------
-    # SERVICIOS (RUTINAS Y CLASES GRUPALES) + EVALUACIÓN POLIMÓRFICA
+    # SERVICIOS
     # --------------------------------------------------------------------------
 
     def _construir_objeto_servicio(self, row: dict[str, Any]) -> ServicioEntrenamiento:
