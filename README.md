@@ -1,7 +1,7 @@
 # GIMNASIO
 #  GymManager UAX — Sistema Integral de Gestión de Gimnasios
 
-**GymManager UAX** es una aplicación web modular desarrollada en **Python** para la gestión integral de un centro deportivo. El proyecto implementa principios avanzados de **Programación Orientada a Objetos (POO)**, persistencia relacional en **SQLite**, ejecución concurrente mediante **hilos en segundo plano** y una interfaz web moderna e interactiva construida con **NiceGUI**.
+**GymManager UAX** es una aplicación web modular desarrollada en **Python** para la gestión integral de un centro deportivo. Persistencia relacional en **SQLite**, ejecución concurrente mediante **hilos en segundo plano** y una interfaz web moderna e interactiva construida con **NiceGUI**.
 
 ---
 
@@ -99,4 +99,4 @@ python ng_db.py --db mi_gimnasio.db --reset
 - **Alejandra Piñero**
 - **Lucía Antequera**
 
-*Proyecto desarrollado para la asignatura de Diseño Orientado a Objetos (DOO) — Universidad Alfonso X el Sabio (UAX).*
+
