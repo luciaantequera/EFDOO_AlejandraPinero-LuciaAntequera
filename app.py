@@ -53,11 +53,11 @@ def construir_marco_ui(seccion_actual: str, ruta_activa: str):
                 color: #090d16 !important;
             }
             .q-table th, .q-table td {
-                font-size: 0.95rem !important;
+                font-size: 1rem !important;
                 color: #090d16 !important;
             }
             .q-field__native, .q-field__label, .q-btn {
-                font-size: 0.95rem !important;
+                font-size: 1rem !important;
             }
             .q-field__label {
                 color: #1e3a8a !important;
@@ -86,12 +86,12 @@ def construir_marco_ui(seccion_actual: str, ruta_activa: str):
             alertas_pend = len(dm.listar_alertas_activas())
             ui.badge(f"{alertas_pend} Alertas", color="amber" if alertas_pend else "green").props(
                 'text-color="black"' if alertas_pend else 'text-color="white"'
-            ).classes("text-sm font-bold px-3 py-1")
-            lbl_hilo = ui.badge("Monitor: Activo", color="teal").classes("text-xs px-2 py-1 hidden sm:inline-flex")
+            ).classes("text-base font-bold px-3 py-1")
+            lbl_hilo = ui.badge("Monitor: Activo", color="teal").classes("text-sm px-3 py-1 hidden sm:inline-flex")
 
     # 2. NAVEGACIÓN LATERAL (ui.left_drawer)
-    with ui.left_drawer(fixed=False).props("width=290").classes("bg-slate-50 border-r border-slate-200 p-4") as left_drawer:
-        ui.label("MENÚ PRINCIPAL").classes("text-xs font-bold text-blue-950 tracking-wider mb-3")
+    with ui.left_drawer(fixed=False).props("width=300").classes("bg-slate-50 border-r border-slate-200 p-4") as left_drawer:
+        ui.label("MENÚ PRINCIPAL").classes("text-sm font-bold text-blue-950 tracking-wider mb-3")
         enlaces = [
             ("Panel y Alertas", "/", "analytics"),
             ("Socios y Cuotas", "/socios", "groups"),
@@ -111,18 +111,18 @@ def construir_marco_ui(seccion_actual: str, ruta_activa: str):
             )
 
         ui.separator().classes("my-4")
-        ui.label("ESTADO DEL SISTEMA").classes("text-xs font-bold text-blue-950 tracking-wider mb-2")
-        ui.label("• Hilo auditor cada 15s").classes("text-xs font-medium text-slate-950")
-        ui.label("• Persistencia SQLite activa").classes("text-xs font-medium text-slate-950")
+        ui.label("ESTADO DEL SISTEMA").classes("text-sm font-bold text-blue-950 tracking-wider mb-2")
+        ui.label("• Hilo auditor cada 15s").classes("text-sm font-medium text-slate-950")
+        ui.label("• Persistencia SQLite activa").classes("text-sm font-medium text-slate-950")
 
     # 3. PIE DE PÁGINA (Elementos de identificación: copyright y versión)
-    with ui.footer().classes("bg-slate-900 text-white text-xs px-6 py-2 justify-between items-center"):
+    with ui.footer().classes("bg-slate-900 text-white text-sm px-6 py-2 justify-between items-center"):
         ui.label("© 2026 GymManager UAX · Universidad Alfonso X el Sabio (DOO)")
         ui.label("Versión 1.0 · Arquitectura Modular NiceGUI")
 
     # 4. MIGAS DE PAN (Breadcrumbs) en la cabecera del área de contenido
-    with ui.row().classes("w-full max-w-7xl mx-auto px-4 pt-3 pb-1 items-center gap-1 text-xs text-slate-950"):
-        ui.icon("home", size="18px").classes("text-blue-900")
+    with ui.row().classes("w-full max-w-7xl mx-auto px-4 pt-3 pb-1 items-center gap-1 text-sm text-slate-950"):
+        ui.icon("home", size="20px").classes("text-blue-900")
         ui.link("Inicio", "/").classes("text-blue-900 font-semibold no-underline hover:underline")
         ui.label(">").classes("font-bold text-slate-950")
         ui.label(seccion_actual).classes("font-bold text-slate-950")
@@ -145,8 +145,8 @@ def pagina_dashboard():
             with ui.card().classes("p-4 shadow-sm lg:col-span-2"):
                 with ui.row().classes("w-full items-center justify-between mb-3"):
                     with ui.row().classes("items-center gap-2"):
-                        ui.icon("notifications_active", color="primary", size="28px")
-                        ui.label("Alertas de Rendimiento (Bajo / Alto Éxito)").classes("text-lg font-bold text-slate-950")
+                        ui.icon("notifications_active", color="primary", size="30px")
+                        ui.label("Alertas de Rendimiento (Bajo / Alto Éxito)").classes("text-xl font-bold text-slate-950")
                     ui.button(
                         "Analizar Ahora",
                         icon="refresh",
@@ -157,13 +157,13 @@ def pagina_dashboard():
 
             # Columna derecha (1/3): Gráfico ECharts de Ocupación y Satisfacción
             with ui.card().classes("p-4 shadow-sm"):
-                ui.label("Ocupación vs. Valoración").classes("text-lg font-bold text-slate-950 mb-1")
-                ui.label("Comparativa en tiempo real por actividad").classes("text-xs font-medium text-blue-950 mb-2")
+                ui.label("Ocupación vs. Valoración").classes("text-xl font-bold text-slate-950 mb-1")
+                ui.label("Comparativa en tiempo real por actividad").classes("text-base font-medium text-blue-950 mb-2")
                 chart_box = ui.column().classes("w-full")
 
         # Historial de mejoras aplicadas
         with ui.card().classes("w-full p-4 shadow-sm"):
-            ui.label("Auditoría de Mejoras Implementadas según Datos").classes("text-base font-bold text-slate-950 mb-2")
+            ui.label("Auditoría de Mejoras Implementadas según Datos").classes("text-lg font-bold text-slate-950 mb-2")
             historial_box = ui.column().classes("w-full gap-2")
 
     def ejecutar_mejora(alerta_id: int):
@@ -206,7 +206,7 @@ def pagina_dashboard():
                 with ui.card().classes("p-4 border-l-4 border-blue-900 shadow-sm"):
                     with ui.row().classes("w-full items-center justify-between"):
                         with ui.column().classes("gap-0"):
-                            ui.label(titulo).classes("text-xs uppercase font-bold text-blue-950")
+                            ui.label(titulo).classes("text-sm uppercase font-bold text-blue-950")
                             ui.label(valor).classes("text-2xl font-bold text-slate-950")
                         ui.icon(icono, size="32px").classes(f"text-{color}")
 
@@ -217,7 +217,7 @@ def pagina_dashboard():
             if not alertas:
                 with ui.card().classes("w-full bg-emerald-50 border border-emerald-200 p-3"):
                     ui.label("Todas las actividades operan dentro de los parámetros óptimos.").classes(
-                        "text-emerald-950 text-sm font-semibold"
+                        "text-emerald-950 text-base font-semibold"
                     )
             else:
                 for al in alertas:
@@ -229,10 +229,10 @@ def pagina_dashboard():
                         with ui.row().classes("w-full items-center justify-between gap-3"):
                             with ui.column().classes("gap-1 flex-1"):
                                 with ui.row().classes("items-center gap-2"):
-                                    ui.badge(etiqueta, color=color_badge).classes("text-xs font-bold px-2 py-1")
-                                    ui.label(al["fecha_creacion"]).classes("text-xs font-semibold text-blue-950")
+                                    ui.badge(etiqueta, color=color_badge).classes("text-sm font-bold px-2 py-1")
+                                    ui.label(al["fecha_creacion"]).classes("text-sm font-semibold text-blue-950")
                                 ui.label(al["mensaje"]).classes("text-base font-bold text-slate-950")
-                                ui.label(f"Recomendación: {al['recomendacion']}").classes("text-sm font-medium text-slate-950")
+                                ui.label(f"Recomendación: {al['recomendacion']}").classes("text-base font-medium text-slate-950")
                             if al["servicio_id"] is not None:
                                 with ui.column().classes("gap-1"):
                                     ui.button(
@@ -247,7 +247,7 @@ def pagina_dashboard():
                                         on_click=lambda aid=al["id"]: posponer(aid),
                                     ).props("size=md outline")
                             else:
-                                ui.label("Se cierra al renovar la cuota").classes("text-xs font-semibold text-blue-950")
+                                ui.label("Se cierra al renovar la cuota").classes("text-sm font-semibold text-blue-950")
 
         # Gráfico ECharts
         servicios = dm.listar_servicios()
@@ -255,14 +255,14 @@ def pagina_dashboard():
         with chart_box:
             ui.echart(
                 {
-                    "tooltip": {"trigger": "axis", "textStyle": {"fontSize": 15}},
-                    "legend": {"data": ["Ocupación (%)", "Satisfacción (%)"], "textStyle": {"fontSize": 14, "color": "#090d16"}},
+                    "tooltip": {"trigger": "axis", "textStyle": {"fontSize": 16}},
+                    "legend": {"data": ["Ocupación (%)", "Satisfacción (%)"], "textStyle": {"fontSize": 15, "color": "#090d16"}},
                     "xAxis": {
                         "type": "category",
                         "data": [s["nombre"][:12] for s in servicios],
-                        "axisLabel": {"rotate": 20, "fontSize": 13, "color": "#090d16"},
+                        "axisLabel": {"rotate": 20, "fontSize": 14, "color": "#090d16"},
                     },
-                    "yAxis": {"type": "value", "max": 100, "axisLabel": {"fontSize": 13, "color": "#090d16"}},
+                    "yAxis": {"type": "value", "max": 100, "axisLabel": {"fontSize": 14, "color": "#090d16"}},
                     "series": [
                         {
                             "name": "Ocupación (%)",
@@ -285,12 +285,12 @@ def pagina_dashboard():
         with historial_box:
             historial = dm.listar_historial_mejoras()
             if not historial:
-                ui.label("No se han ejecutado mejoras automáticas todavía.").classes("text-xs font-medium text-slate-950")
+                ui.label("No se han ejecutado mejoras automáticas todavía.").classes("text-base font-medium text-slate-950")
             else:
                 for h in historial:
                     with ui.row().classes("w-full items-center gap-2 bg-slate-50 px-3 py-2 rounded border"):
-                        ui.icon("verified", color="green", size="20px")
-                        ui.label(f"{h['servicio_nombre']}: {h['recomendacion']}").classes("text-sm font-medium text-slate-950")
+                        ui.icon("verified", color="green", size="22px")
+                        ui.label(f"{h['servicio_nombre']}: {h['recomendacion']}").classes("text-base font-medium text-slate-950")
 
     actualizar_dashboard()
     ui.timer(10.0, actualizar_dashboard)
@@ -307,7 +307,7 @@ def pagina_socios():
         with ui.element("div").classes("grid grid-cols-1 lg:grid-cols-3 gap-6 w-full"):
             # Alta guiada con ui.stepper (Tema 8 - Slide 75)
             with ui.card().classes("p-4 shadow-sm"):
-                ui.label("Alta Guiada de Socio").classes("text-lg font-bold text-slate-950 mb-2")
+                ui.label("Alta Guiada de Socio").classes("text-xl font-bold text-slate-950 mb-2")
                 with ui.stepper().props("vertical").classes("w-full") as stepper:
                     with ui.step("1. Datos Personales"):
                         in_nombre = ui.input(
@@ -375,7 +375,7 @@ def pagina_socios():
 
             # Tabla paginada de socios + renovación
             with ui.card().classes("p-4 shadow-sm lg:col-span-2"):
-                ui.label("Directorio de Socios").classes("text-lg font-bold text-slate-950 mb-2")
+                ui.label("Directorio de Socios").classes("text-xl font-bold text-slate-950 mb-2")
                 cols_socios = [
                     {"name": "nombre", "label": "Socio", "field": "nombre", "sortable": True},
                     {"name": "dni", "label": "DNI", "field": "dni"},
@@ -386,7 +386,7 @@ def pagina_socios():
                 tabla_socios = ui.table(columns=cols_socios, rows=[], row_key="id", pagination=6).classes("w-full")
 
                 ui.separator().classes("my-3")
-                ui.label("Renovación de Cuota / Gestión de Estado").classes("text-sm font-bold text-blue-950")
+                ui.label("Renovación de Cuota / Gestión de Estado").classes("text-base font-bold text-blue-950")
                 with ui.row().classes("w-full items-center gap-3"):
                     sel_ren_socio = ui.select(options={}, label="Socio").classes("flex-1")
                     sel_ren_cuota = ui.select(options={}, label="Cuota").classes("flex-1")
@@ -428,7 +428,7 @@ def pagina_socios():
 
         # Gestión de tarifas
         with ui.card().classes("w-full p-4 shadow-sm"):
-            ui.label("Planes de Cuota Disponibles").classes("text-lg font-bold text-slate-950 mb-2")
+            ui.label("Planes de Cuota Disponibles").classes("text-xl font-bold text-slate-950 mb-2")
             with ui.row().classes("w-full items-end gap-3 mb-3"):
                 in_c_nom = ui.input("Nombre tarifa").classes("flex-1")
                 in_c_pre = ui.number("Precio (€/mes)", value=35.0, format="%.2f").classes("w-36")
@@ -485,7 +485,7 @@ def pagina_entrenadores():
     with ui.column().classes("w-full max-w-7xl mx-auto p-4"):
         with ui.element("div").classes("grid grid-cols-1 lg:grid-cols-3 gap-6 w-full"):
             with ui.card().classes("p-4 shadow-sm"):
-                ui.label("Nuevo Entrenador").classes("text-lg font-bold text-slate-950 mb-2")
+                ui.label("Nuevo Entrenador").classes("text-xl font-bold text-slate-950 mb-2")
                 in_nom = ui.input("Nombre completo").classes("w-full")
                 in_dni = ui.input("DNI / NIE", validation={"DNI/NIE no válido": es_dni_valido}).classes("w-full")
                 in_ema = ui.input("Email corporativo", validation={"Email inválido": es_email_valido}).classes(
@@ -520,7 +520,7 @@ def pagina_entrenadores():
 
             with ui.card().classes("p-4 shadow-sm lg:col-span-2"):
                 ui.label("Plantilla y Retribución con Incentivos (+45 €/actividad)").classes(
-                    "text-lg font-bold text-slate-950 mb-2"
+                    "text-xl font-bold text-slate-950 mb-2"
                 )
                 cols_ent = [
                     {"name": "nombre", "label": "Entrenador", "field": "nombre"},
@@ -547,7 +547,7 @@ def pagina_actividades():
     with ui.column().classes("w-full max-w-7xl mx-auto p-4"):
         with ui.element("div").classes("grid grid-cols-1 lg:grid-cols-3 gap-6 w-full"):
             with ui.card().classes("p-4 shadow-sm"):
-                ui.label("Nueva Actividad").classes("text-lg font-bold text-slate-950 mb-2")
+                ui.label("Nueva Actividad").classes("text-xl font-bold text-slate-950 mb-2")
                 rad_tipo = ui.radio(["Clase Grupal", "Rutina"], value="Clase Grupal").props("inline")
                 in_nom = ui.input("Nombre de la actividad").classes("w-full")
                 in_des = ui.input("Descripción").classes("w-full")
@@ -604,7 +604,7 @@ def pagina_actividades():
                 ui.button("Crear Actividad", icon="add_circle", on_click=guardar_actividad).classes("w-full mt-3")
 
             with ui.card().classes("p-4 shadow-sm lg:col-span-2"):
-                ui.label("Catálogo de Servicios, Ocupación y Mejoras").classes("text-lg font-bold text-slate-950 mb-2")
+                ui.label("Catálogo de Servicios, Ocupación y Mejoras").classes("text-xl font-bold text-slate-950 mb-2")
                 cols_srv = [
                     {"name": "tipo", "label": "Modalidad", "field": "tipo"},
                     {"name": "nombre", "label": "Actividad", "field": "nombre"},
@@ -635,12 +635,12 @@ def pagina_asistencias():
     with ui.column().classes("w-full max-w-7xl mx-auto p-4"):
         with ui.element("div").classes("grid grid-cols-1 lg:grid-cols-3 gap-6 w-full"):
             with ui.card().classes("p-4 shadow-sm"):
-                ui.label("Registrar Entrada (Check-in)").classes("text-lg font-bold text-slate-950 mb-1")
-                ui.label("Comprueba cuota vigente, plazas del día, límite mensual y duplicados.").classes("text-xs font-medium text-blue-950 mb-3")
+                ui.label("Registrar Entrada (Check-in)").classes("text-xl font-bold text-slate-950 mb-1")
+                ui.label("Comprueba cuota vigente, plazas del día, límite mensual y duplicados.").classes("text-base font-medium text-blue-950 mb-3")
                 sel_soc = ui.select(options={}, label="Socio").classes("w-full")
                 sel_srv = ui.select(options={}, label="Rutina o Clase Grupal").classes("w-full")
                 sld_val = ui.slider(min=1, max=5, step=1, value=5).props("label-always").classes("mt-5")
-                ui.label("Satisfacción de la sesión (1 a 5 estrellas)").classes("text-xs font-medium text-blue-950")
+                ui.label("Satisfacción de la sesión (1 a 5 estrellas)").classes("text-base font-medium text-blue-950")
 
                 def fichar():
                     try:
@@ -658,7 +658,7 @@ def pagina_asistencias():
                 ui.button("Confirmar Asistencia", icon="login", on_click=fichar).classes("w-full mt-3")
 
             with ui.card().classes("p-4 shadow-sm lg:col-span-2"):
-                ui.label("Registro Histórico de Asistencias").classes("text-lg font-bold text-slate-950 mb-2")
+                ui.label("Registro Histórico de Asistencias").classes("text-xl font-bold text-slate-950 mb-2")
                 cols_as = [
                     {"name": "fecha_hora", "label": "Fecha y Hora", "field": "fecha_hora"},
                     {"name": "socio_nombre", "label": "Socio", "field": "socio_nombre"},
